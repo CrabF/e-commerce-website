@@ -1,0 +1,1 @@
+export const Headphones = () => <h1>Headphones</h1>
