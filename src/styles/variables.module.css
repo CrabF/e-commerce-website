@@ -1,13 +1,13 @@
 :root {
-    /*  Colors*/
-    --orange: #D87D4A;
-    --shadeOfOrange: #FBAF85;
-    --black: #000000;
-    --shadeOfBlack: #101010;
-    --white: #FFFFFF;
-    --shadeOfWhite: #FAFAFA;
-    --additionalShadeOfWhite: #F1F1F1;
-    --grey: #979797;
-    /*  Typography*/
-    --fontFamily: 'Manrope';
+  /*  Colors*/
+  --orange: #d87d4a;
+  --shadeOfOrange: #fbaf85;
+  --black: #000000;
+  --shadeOfBlack: #101010;
+  --white: #ffffff;
+  --shadeOfWhite: #fafafa;
+  --additionalShadeOfWhite: #f1f1f1;
+  --grey: #979797;
+  /*  Typography*/
+  --fontFamily: "Manrope";
 }

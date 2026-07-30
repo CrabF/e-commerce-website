@@ -1,1 +1,1 @@
-export const Speakers = () => <div>Speakers</div>
+export const Speakers = () => <div>Speakers</div>;
