@@ -10,4 +10,6 @@
   --grey: #979797;
   /*  Typography*/
   --fontFamily: "Manrope";
+  /*  Border*/
+  --borderRadius: 8px;
 }
