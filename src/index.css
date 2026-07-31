@@ -1,3 +1,4 @@
+@import "./styles/normalize.module.css";
 @import "./styles/fonts.module.css";
 @import "./styles/typography.module.css";
 @import "./styles/globals.module.css";
