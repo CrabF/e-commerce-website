@@ -1,0 +1,45 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 125px;
+  min-height: 560px;
+}
+
+.newProduct {
+  color: var(--shadeOfOrange);
+  margin-bottom: 16px;
+}
+
+.image {
+  width: 540px;
+  height: 560px;
+  border-radius: var(--borderRadius);
+  background-color: var(--additionalShadeOfWhite);
+  object-fit: contain;
+}
+
+.left {
+  flex-direction: row;
+}
+
+.right {
+  flex-direction: row-reverse;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  width: 448px;
+  min-height: 308px;
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+.description {
+  opacity: 0.5;
+  text-transform: none;
+  margin: 32px 0 40px;
+}

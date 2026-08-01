@@ -1,0 +1,1 @@
+export { MiniCardsList } from "./MiniCardsList";

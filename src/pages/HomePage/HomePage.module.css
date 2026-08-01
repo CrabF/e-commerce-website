@@ -63,33 +63,8 @@
   margin: 120px auto 200px;
 }
 
-.productsList {
-  display: flex;
-  list-style-type: none;
-  margin: 0;
-  color: var(--black);
-  gap: 30px;
-  padding: 0 0 168px;
-}
-
-.product {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background-color: var(--additionalShadeOfWhite);
-  width: 350px;
-  height: 204px;
-  border-radius: var(--borderRadius);
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 30px;
-}
-
-.productImage {
-  width: 122px;
-  height: 160px;
-  margin-bottom: 16px;
-  box-shadow: 0 40px 23px -6px rgb(0, 0, 0, 0.2);
+.miniCardsList {
+  margin-bottom: 168px;
 }
 
 .overview {

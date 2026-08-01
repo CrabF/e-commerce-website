@@ -1,0 +1,38 @@
+.header {
+  width: 100%;
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.headerContent {
+  max-width: 1100px;
+  min-height: 336px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 32px 0 0;
+}
+
+.row {
+  border-bottom: 1px solid var(--grey);
+  opacity: 0.2;
+  margin: 36px 0 98px;
+}
+
+.title {
+  align-self: center;
+  margin: 0;
+}
+
+.main {
+  width: 100%;
+  background-color: var(--white);
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  max-width: 1100px;
+  margin: 0 auto 200px;
+  gap: 160px;
+}

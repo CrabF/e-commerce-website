@@ -3,7 +3,8 @@ import clsx from "clsx";
 import { Button } from "../../components/Button";
 import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
-import {About} from "../../components/About";
+import { About } from "../../components/About";
+import { MiniCardsList } from "../../components/MiniCardsList";
 
 export const HomePage = () => {
   return (
@@ -33,36 +34,8 @@ export const HomePage = () => {
       </header>
       <main className={styles.main}>
         <div className={styles.mainContent}>
-          <section>
-            <ul className={styles.productsList}>
-              <li className={styles.product}>
-                <img
-                  className={styles.productImage}
-                  src="../../../src/assets/cart/image-xx99-mark-one-headphones.png"
-                  alt={"headphones"}
-                />
-                <h3 className={clsx(styles.text, "h6")}>Headphones</h3>
-                <Button text={"shop"} version={"additional"}></Button>
-              </li>
-              <li className={styles.product}>
-                <img
-                  className={styles.productImage}
-                  src="../../../src/assets/cart/image-zx9-speaker.png"
-                  alt={"speakers"}
-                />
-                <h3 className={clsx(styles.text, "h6")}>Speakers</h3>
-                <Button text={"shop"} version={"additional"}></Button>
-              </li>
-              <li className={styles.product}>
-                <img
-                  className={styles.productImage}
-                  src="../../../src/assets/cart/image-yx1-earphones.png"
-                  alt={"earphones"}
-                />
-                <h3 className={clsx(styles.text, "h6")}>Earphones</h3>
-                <Button text={"shop"} version={"additional"}></Button>
-              </li>
-            </ul>
+          <section className={styles.miniCardsList}>
+            <MiniCardsList />
           </section>
           <section className={styles.overview}>
             <article className={styles.mainCard}>
@@ -109,7 +82,7 @@ export const HomePage = () => {
               </article>
             </article>
           </section>
-          <About/>
+          <About />
         </div>
       </main>
       <Footer />
