@@ -56,7 +56,7 @@ export const HomePage = () => {
                   deliver truly remarkable sound.
                 </p>
                 <Button
-                  className={styles.btn}
+                  className={clsx(styles.btn, styles.btnSpec)}
                   text={"see product"}
                   version={"secondary"}
                 />

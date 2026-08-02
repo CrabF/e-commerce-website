@@ -53,6 +53,15 @@
   z-index: 1;
 }
 
+.cardContent .btnSpec {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.cardContent .btnSpec:hover {
+  background-color: var(--grey);
+}
+
 .main {
   width: 100%;
   background-color: var(--white);

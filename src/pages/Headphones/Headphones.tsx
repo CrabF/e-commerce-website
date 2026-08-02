@@ -18,7 +18,6 @@ export const Headphones = () => {
       </header>
       <main className={styles.main}>
         <div className={styles.mainContent}>
-          <section></section>
           <ProductCard
             isNew
             title={"XX99 Mark II Headphones"}
