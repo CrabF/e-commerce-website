@@ -1,0 +1,72 @@
+.productsList {
+  display: flex;
+  list-style-type: none;
+  margin: 0;
+  color: var(--black);
+  gap: 30px;
+  height: 284px;
+}
+
+.product {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 16px;
+  width: 350px;
+  height: 100%;
+  border-radius: var(--borderRadius);
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 30px;
+  background-color: var(--white);
+}
+
+.product:before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-repeat: no-repeat;
+  background-position: top;
+  border-radius: var(--borderRadius);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.product:after {
+  content: "";
+  width: 100%;
+  height: 75%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--additionalShadeOfWhite);
+  border-radius: var(--borderRadius);
+  z-index: 2;
+}
+
+.img1:before {
+  background-image: url("../../../src/assets/cart/image-xx99-mark-one-headphones.png");
+}
+
+.img2:before {
+  background-image: url("../../../src/assets/cart/image-zx9-speaker.png");
+}
+
+.img3:before {
+  background-image: url("../../../src/assets/cart/image-yx1-earphones.png");
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.product > * {
+  position: relative;
+  z-index: 4;
+}

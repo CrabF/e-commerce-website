@@ -1,0 +1,164 @@
+.header {
+  width: 100%;
+  background-image: url("../../../src/assets/home/desktop/image-hero.jpg");
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.headerContent {
+  max-width: 1100px;
+  min-height: 729px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 32px 0 0;
+}
+
+.row {
+  border-bottom: 1px solid var(--grey);
+  opacity: 0.2;
+  margin: 36px 0 128px;
+}
+
+.article {
+  max-width: 398px;
+  display: flex;
+  flex-direction: column;
+  color: var(--white);
+  gap: 24px;
+}
+
+.subtitle {
+  margin: 0;
+  padding: 0;
+  opacity: 0.5;
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+.description {
+  margin: 0;
+  padding: 0;
+  opacity: 0.75;
+  text-transform: none;
+}
+
+.btn {
+  margin-top: 16px;
+  z-index: 1;
+}
+
+.cardContent .btnSpec {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.cardContent .btnSpec:hover {
+  background-color: var(--grey);
+}
+
+.main {
+  width: 100%;
+  background-color: var(--white);
+}
+
+.mainContent {
+  max-width: 1100px;
+  margin: 120px auto 200px;
+}
+
+.miniCardsList {
+  margin-bottom: 168px;
+}
+
+.overview {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-bottom: 200px;
+}
+
+.mainCard {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  background-color: var(--orange);
+  display: flex;
+  align-items: flex-end;
+  color: var(--white);
+  justify-content: end;
+  border-radius: var(--borderRadius);
+}
+
+.speaker {
+  width: 410px;
+  height: 493px;
+  position: absolute;
+  left: 120px;
+  bottom: -36px;
+  z-index: 1;
+  transform: scale(0.9);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 94px 124px;
+  width: 349px;
+  min-height: 303px;
+}
+
+.circles {
+  transform: scale(1.5);
+  width: auto;
+  max-height: 560px;
+  position: absolute;
+  left: 35px;
+  bottom: -100px;
+}
+
+.additionalCard {
+  min-height: 320px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  background-color: var(--additionalShadeOfWhite);
+  background-image: url("../../../src/assets/home/desktop/image-speaker-zx7.jpg");
+  border-radius: var(--borderRadius);
+  padding: 0 95px;
+  gap: 16px;
+}
+
+.miniCards {
+  display: flex;
+  gap: 30px;
+}
+
+.figureCard {
+  background-image: url("../../../src/assets/home/desktop/image-earphones-yx1.jpg");
+  border-radius: var(--borderRadius);
+  width: 540px;
+  height: 320px;
+  margin: 0;
+  padding: 0;
+}
+
+.miniCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--borderRadius);
+  background-color: var(--additionalShadeOfWhite);
+  width: 540px;
+  height: 320px;
+  padding: 0 95px;
+  justify-content: center;
+  gap: 16px;
+}

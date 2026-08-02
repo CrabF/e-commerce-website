@@ -1,0 +1,35 @@
+import styles from "./ProductCard.module.css";
+import { Button } from "../Button";
+import clsx from "clsx";
+
+interface Props {
+  imageUrl: string;
+  imagePosition?: "left" | "right";
+  title: string;
+  description: string;
+  isNew?: boolean;
+}
+
+export const ProductCard = ({
+  imageUrl,
+  title,
+  imagePosition = "left",
+  description,
+  isNew = false,
+}: Props) => {
+  return (
+    <article className={clsx(styles.card, styles[imagePosition])}>
+      <img src={imageUrl} className={styles.image} alt={"picture"} />
+      <div className={styles.cardContent}>
+        {isNew && (
+          <p className={clsx(styles.newProduct, "overline")}>New product</p>
+        )}
+        <h2 className={clsx(styles.text, "h2")}>{title}</h2>
+        <p className={clsx(styles.text, styles.description, "body")}>
+          {description}
+        </p>
+        <Button text={"see product"} version={"primary"} />
+      </div>
+    </article>
+  );
+};
