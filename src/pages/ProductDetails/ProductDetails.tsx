@@ -10,13 +10,14 @@ import { Features } from "./components/Features";
 import { useNavigate, useParams } from "react-router";
 import products from "../../data/data.json";
 import { Gallery } from "./components/Gallery";
+import { AnotherProducts } from "./components/AnotherProducts";
 
 export const ProductDetails = () => {
   const slug = useParams().slug;
   const product = products.find((product) => product.slug === slug);
 
   const navigate = useNavigate();
-  console.log(product);
+
   return (
     <>
       <header className={styles.header}>
@@ -48,6 +49,7 @@ export const ProductDetails = () => {
             ]}
             mainImage={product!.gallery.third.desktop}
           />
+          <AnotherProducts products={product!.others} />
           <MiniCardsList />
           <About />
         </div>
