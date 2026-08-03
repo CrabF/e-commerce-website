@@ -5,8 +5,11 @@ import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
 import { About } from "../../components/About";
 import { MiniCardsList } from "../../components/MiniCardsList";
+import { useNavigate } from "react-router";
 
 export const HomePage = () => {
+  const navigate = useNavigate();
+
   return (
     <>
       <header className={styles.header}>
@@ -27,6 +30,7 @@ export const HomePage = () => {
                 className={styles.btn}
                 version={"primary"}
                 text={"see product"}
+                onClick={() => navigate("/product/xx99-mark-two-headphones")}
               />
             </article>
           </section>

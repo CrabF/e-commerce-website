@@ -1,6 +1,7 @@
 import styles from "./ProductCard.module.css";
 import { Button } from "../Button";
 import clsx from "clsx";
+import { Counter } from "../Counter";
 
 interface Props {
   imageUrl: string;
@@ -8,6 +9,7 @@ interface Props {
   title: string;
   description: string;
   isNew?: boolean;
+  price?: string;
 }
 
 export const ProductCard = ({
@@ -16,6 +18,7 @@ export const ProductCard = ({
   imagePosition = "left",
   description,
   isNew = false,
+  price,
 }: Props) => {
   return (
     <article className={clsx(styles.card, styles[imagePosition])}>
@@ -28,7 +31,16 @@ export const ProductCard = ({
         <p className={clsx(styles.text, styles.description, "body")}>
           {description}
         </p>
-        <Button text={"see product"} version={"primary"} />
+        {price && (
+          <p className={clsx(styles.text, "h6", styles.price)}>{price}</p>
+        )}
+        <div className={price && styles.counterWrapper}>
+          {price && <Counter />}
+          <Button
+            text={price ? "add to cart" : "see product"}
+            version={"primary"}
+          />
+        </div>
       </div>
     </article>
   );

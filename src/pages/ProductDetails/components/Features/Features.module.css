@@ -1,0 +1,47 @@
+.features {
+  display: flex;
+  gap: 125px;
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+.description {
+  opacity: 0.5;
+  text-transform: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 635px;
+}
+
+.inBoxItem {
+  display: flex;
+  gap: 24px;
+}
+
+.inBoxName {
+  opacity: 0.5;
+  text-transform: capitalize;
+}
+
+.inBoxQuantity {
+  color: var(--orange);
+  text-transform: none;
+  font-weight: 700;
+  width: 18px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}

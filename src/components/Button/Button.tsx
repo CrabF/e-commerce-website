@@ -6,9 +6,10 @@ import * as React from "react";
 interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   text: string;
   version: "primary" | "secondary" | "additional";
+  withIcon?: boolean;
 }
 
-export const Button = ({ text, version, ...rest }: Props) => {
+export const Button = ({ text, version, withIcon = true, ...rest }: Props) => {
   return (
     <button
       {...rest}
@@ -17,7 +18,7 @@ export const Button = ({ text, version, ...rest }: Props) => {
       <span className={version === "additional" ? styles["text-spec"] : ""}>
         {text}
       </span>
-      {version === "additional" && <img src={icon} alt="arrow" />}
+      {version === "additional" && withIcon && <img src={icon} alt="arrow" />}
     </button>
   );
 };
