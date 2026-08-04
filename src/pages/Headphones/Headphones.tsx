@@ -29,13 +29,14 @@ export const Headphones = () => {
         <div className={styles.mainContent}>
           <ul className={styles.productList}>
             {productsList.map((product, index: number) => (
-              <li>
+              <li key={product.id}>
                 <ProductCard
                   imagePosition={index % 2 === 0 ? "left" : "right"}
                   isNew={product.new}
                   title={product.name}
                   description={product.description}
                   imageUrl={product.image.desktop}
+                  slug={product.slug}
                 />
               </li>
             ))}

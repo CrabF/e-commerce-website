@@ -7,7 +7,7 @@ import { Footer } from "../../components/Footer";
 import { Button } from "../../components/Button";
 import clsx from "clsx";
 import { Features } from "./components/Features";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router-dom";
 import products from "../../data/data.json";
 import { Gallery } from "./components/Gallery";
 import { AnotherProducts } from "./components/AnotherProducts";
@@ -35,11 +35,12 @@ export const ProductDetails = () => {
             onClick={() => navigate(-1)}
           ></Button>
           <ProductCard
-            price={`$ ${product!.price}`}
+            price={`$ ${product?.price || ""}`}
             isNew={product!.new}
             title={product!.name}
             description={product!.description}
             imageUrl={product!.categoryImage.desktop}
+            slug={product!.slug}
           />
           <Features features={product!.features} inBox={product!.includes} />
           <Gallery

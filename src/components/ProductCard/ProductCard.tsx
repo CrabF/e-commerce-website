@@ -2,6 +2,7 @@ import styles from "./ProductCard.module.css";
 import { Button } from "../Button";
 import clsx from "clsx";
 import { Counter } from "../Counter";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
   imageUrl: string;
@@ -10,6 +11,7 @@ interface Props {
   description: string;
   isNew?: boolean;
   price?: string;
+  slug: string;
 }
 
 export const ProductCard = ({
@@ -19,7 +21,10 @@ export const ProductCard = ({
   description,
   isNew = false,
   price,
+  slug,
 }: Props) => {
+  const navigate = useNavigate();
+
   return (
     <article className={clsx(styles.card, styles[imagePosition])}>
       <img src={imageUrl} className={styles.image} alt={"picture"} />
@@ -39,6 +44,7 @@ export const ProductCard = ({
           <Button
             text={price ? "add to cart" : "see product"}
             version={"primary"}
+            onClick={() => navigate(`/product/${slug}`)}
           />
         </div>
       </div>

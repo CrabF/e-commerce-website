@@ -1,7 +1,7 @@
 import styles from "./Footer.module.css";
 import clsx from "clsx";
 import { Header } from "../Header";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 export const Footer = () => {
   return (

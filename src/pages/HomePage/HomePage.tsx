@@ -5,7 +5,7 @@ import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
 import { About } from "../../components/About";
 import { MiniCardsList } from "../../components/MiniCardsList";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -63,6 +63,7 @@ export const HomePage = () => {
                   className={clsx(styles.btn, styles.btnSpec)}
                   text={"see product"}
                   version={"secondary"}
+                  onClick={() => navigate("/product/zx9-speaker")}
                 />
               </div>
             </article>
@@ -72,6 +73,7 @@ export const HomePage = () => {
                 className={styles.btn}
                 text={"see product"}
                 version={"secondary"}
+                onClick={() => navigate("/product/zx7-speaker")}
               />
             </article>
             <article className={styles.miniCards}>
@@ -82,6 +84,7 @@ export const HomePage = () => {
                   className={styles.btn}
                   text={"see product"}
                   version={"secondary"}
+                  onClick={() => navigate("/product/yx1-earphones")}
                 />
               </article>
             </article>
