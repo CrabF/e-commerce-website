@@ -1,0 +1,20 @@
+.btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  opacity: 0.25;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transform: scale(1.8);
+}
+
+.btn:not(:disabled):hover {
+  opacity: 1;
+  color: var(--orange);
+}
+
+.btn:disabled {
+  cursor: default;
+}

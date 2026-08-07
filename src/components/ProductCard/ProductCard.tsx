@@ -60,7 +60,9 @@ export const ProductCard = ({
           <p className={clsx(styles.text, "h6", styles.price)}>{price}</p>
         )}
         <div className={price ? styles.counterWrapper : ""}>
-          {price && <Counter quantity={quantity} setQuantity={setQuantity} />}
+          {price && (
+            <Counter id={id} quantity={quantity} setQuantity={setQuantity} />
+          )}
           <Button
             text={price ? "add to cart" : "see product"}
             version={"primary"}

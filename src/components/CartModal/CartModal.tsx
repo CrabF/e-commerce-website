@@ -83,8 +83,9 @@ export const CartModal = ({ onClose }: Props) => {
                       </span>
                     </div>
                     <Counter
+                      id={product.id}
+                      inModal
                       quantity={product.quantity}
-                      setQuantity={() => {}}
                     />
                   </li>
                 ))}
