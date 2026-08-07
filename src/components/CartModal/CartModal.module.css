@@ -20,10 +20,11 @@
 
 .modal {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 35%;
+  right: 0;
   transform: translate(-50%, -50%);
   z-index: 11;
+  min-height: 488px;
   width: 377px;
   height: auto;
   background-color: var(--white);
@@ -31,6 +32,8 @@
   flex-direction: column;
   padding: 32px;
   border-radius: var(--borderRadius);
+  box-sizing: border-box;
+  justify-content: space-between;
 }
 
 .text {
@@ -72,6 +75,10 @@
   text-decoration: underline;
 }
 
+.btn:hover {
+  color: var(--orange);
+}
+
 .checkoutBtn {
   width: 100%;
 }
@@ -108,4 +115,16 @@
   object-fit: contain;
   object-position: center;
   margin-right: 16px;
+}
+
+.empty {
+  height: 488px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyText {
+  color: var(--orange);
+  text-transform: none;
 }

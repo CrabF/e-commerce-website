@@ -2,6 +2,9 @@ import styles from "./Footer.module.css";
 import clsx from "clsx";
 import { Header } from "../Header";
 import { Link } from "react-router-dom";
+import IconFacebook from "../../../src/assets/shared/desktop/icon-facebook.svg?react";
+import IconInstagram from "../../../src/assets/shared/desktop/icon-instagram.svg?react";
+import IconTwitter from "../../../src/assets/shared/desktop/icon-twitter.svg?react";
 
 export const Footer = () => {
   return (
@@ -16,26 +19,14 @@ export const Footer = () => {
             our demo facility - we’re open 7 days a week.
           </p>
           <ul className={styles.links}>
-            <Link to={"https://www.facebook.com/"}>
-              <img
-                className={styles.link}
-                src="../../../src/assets/shared/desktop/icon-facebook.svg"
-                alt="facebook"
-              />
+            <Link className={styles.link} to={"https://www.facebook.com/"}>
+              <IconFacebook className={styles.img} />
             </Link>
-            <Link to={"https://twitter.com/"}>
-              <img
-                className={styles.link}
-                src="../../../src/assets/shared/desktop/icon-twitter.svg"
-                alt="twitter"
-              />
+            <Link className={styles.link} to={"https://twitter.com/"}>
+              <IconTwitter className={styles.img} />
             </Link>
-            <Link to={"https://www.instagram.com/"}>
-              <img
-                className={styles.link}
-                src="../../../src/assets/shared/desktop/icon-instagram.svg"
-                alt="instagram"
-              />
+            <Link className={styles.link} to={"https://www.instagram.com/"}>
+              <IconInstagram className={styles.img} />
             </Link>
           </ul>
         </div>

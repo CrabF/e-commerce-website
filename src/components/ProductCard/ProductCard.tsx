@@ -42,10 +42,11 @@ export const ProductCard = ({
         name: title,
       }),
     );
+    setQuantity(1);
   };
 
   return (
-    <article className={clsx(styles.card, styles[imagePosition])}>
+    <article key={slug} className={clsx(styles.card, styles[imagePosition])}>
       <img src={imageUrl} className={styles.image} alt={"picture"} />
       <div className={styles.cardContent}>
         {isNew && (

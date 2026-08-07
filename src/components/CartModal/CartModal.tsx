@@ -20,6 +20,10 @@ const shortNames = {
   "ZX9 Speaker": "ZX9",
 };
 
+const EmptyCart = () => (
+  <h4 className={clsx(styles.text, "h3", styles.emptyText)}>Cart is empty</h4>
+);
+
 export const CartModal = ({ onClose }: Props) => {
   const products = useSelector((state: RootState) => state.cart);
   const dispatch = useDispatch();
@@ -27,56 +31,82 @@ export const CartModal = ({ onClose }: Props) => {
     (acc, product) => acc + product.price * product.quantity,
     0,
   );
+
   return createPortal(
     <div onClick={onClose} className={styles.background}>
       <div
         onClick={(e) => {
           e.stopPropagation();
         }}
-        className={styles.modal}
+        className={clsx(styles.modal, !products.length && styles.empty)}
       >
-        <div className={styles.header}>
-          <div className={styles.amount}>
-            <h6 className={clsx(styles.text, "h6")}>Cart</h6>
-            <span className={clsx(styles.text, "h6")}>{products.length}</span>
-          </div>
-          <Button
-            className={clsx(styles.btn, "body")}
-            text={"Remove all"}
-            version={"additional"}
-            withIcon={false}
-            onClick={() => dispatch(removeAll())}
-          />
-        </div>
-        <ul className={styles.list}>
-          {products.map((product) => (
-            <li className={styles.product} key={product.id}>
-              <img
-                className={styles.img}
-                src={product.img}
-                alt={product.name}
-              />
-              <div className={styles.textBox}>
-                <h6 className={clsx(styles.text, "body", styles.productName)}>
-                  {shortNames[product.name as keyof typeof shortNames]}
-                </h6>
-                <span className={clsx(styles.text, "overline", styles.price)}>
-                  {product.price}
-                </span>
+        {products.length ? (
+          <>
+            <div>
+              <div className={styles.header}>
+                <div className={styles.amount}>
+                  <h6 className={clsx(styles.text, "h6")}>Cart</h6>
+                  <span className={clsx(styles.text, "h6")}>
+                    {`(${products.length})`}
+                  </span>
+                </div>
+                <Button
+                  className={clsx(styles.btn, "body")}
+                  text={"Remove all"}
+                  version={"additional"}
+                  withIcon={false}
+                  onClick={() => dispatch(removeAll())}
+                />
               </div>
-              <Counter quantity={product.quantity} setQuantity={() => {}} />
-            </li>
-          ))}
-        </ul>
-        <div className={styles.total}>
-          <span className={clsx(styles.text, styles.spec, "body")}>Total</span>
-          <span className={clsx(styles.text, "h6")}>{finalPrice}</span>
-        </div>
-        <Button
-          className={styles.checkoutBtn}
-          text={"checkout"}
-          version={"primary"}
-        />
+              <ul className={styles.list}>
+                {products.map((product) => (
+                  <li className={styles.product} key={product.id}>
+                    <img
+                      className={styles.img}
+                      src={product.img}
+                      alt={product.name}
+                    />
+                    <div className={styles.textBox}>
+                      <h6
+                        className={clsx(
+                          styles.text,
+                          "body",
+                          styles.productName,
+                        )}
+                      >
+                        {shortNames[product.name as keyof typeof shortNames]}
+                      </h6>
+                      <span
+                        className={clsx(styles.text, "overline", styles.price)}
+                      >
+                        {product.price}
+                      </span>
+                    </div>
+                    <Counter
+                      quantity={product.quantity}
+                      setQuantity={() => {}}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className={styles.total}>
+                <span className={clsx(styles.text, styles.spec, "body")}>
+                  Total
+                </span>
+                <span className={clsx(styles.text, "h6")}>{finalPrice}</span>
+              </div>
+              <Button
+                className={styles.checkoutBtn}
+                text={"checkout"}
+                version={"primary"}
+              />
+            </div>
+          </>
+        ) : (
+          <EmptyCart />
+        )}
       </div>
     </div>,
     document.querySelector("body")!,

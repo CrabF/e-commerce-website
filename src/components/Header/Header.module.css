@@ -9,6 +9,10 @@
   text-decoration: none;
 }
 
+.link:hover {
+  color: var(--orange);
+}
+
 .logo {
   cursor: pointer;
 }
@@ -25,4 +29,8 @@
 
 .cart {
   cursor: pointer;
+}
+
+.cart:hover {
+  stroke: var(--orange);
 }

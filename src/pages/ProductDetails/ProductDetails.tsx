@@ -35,6 +35,7 @@ export const ProductDetails = () => {
             onClick={() => navigate(-1)}
           ></Button>
           <ProductCard
+            key={product!.slug}
             id={product!.id}
             price={product?.price}
             isNew={product!.new}
