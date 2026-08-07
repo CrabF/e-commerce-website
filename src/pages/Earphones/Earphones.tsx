@@ -31,6 +31,7 @@ export const Earphones = () => {
             {productsList.map((product, index: number) => (
               <li key={product.id}>
                 <ProductCard
+                  id={product.id}
                   imagePosition={index % 2 === 0 ? "left" : "right"}
                   isNew={product.new}
                   title={product.name}

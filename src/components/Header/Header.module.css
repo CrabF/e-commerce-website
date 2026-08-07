@@ -22,3 +22,7 @@
   gap: 34px;
   text-transform: uppercase;
 }
+
+.cart {
+  cursor: pointer;
+}

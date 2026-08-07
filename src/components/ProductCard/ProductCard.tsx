@@ -3,19 +3,24 @@ import { Button } from "../Button";
 import clsx from "clsx";
 import { Counter } from "../Counter";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { add } from "../../features/cart/cartSlice.ts";
+import { useState } from "react";
 
 interface Props {
   imageUrl: string;
+  id: number;
   imagePosition?: "left" | "right";
   title: string;
   description: string;
   isNew?: boolean;
-  price?: string;
-  slug: string;
+  price?: number;
+  slug?: string;
 }
 
 export const ProductCard = ({
   imageUrl,
+  id,
   title,
   imagePosition = "left",
   description,
@@ -23,7 +28,21 @@ export const ProductCard = ({
   price,
   slug,
 }: Props) => {
+  const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handleAddToCart = () => {
+    dispatch(
+      add({
+        id,
+        price: price || 0,
+        img: imageUrl,
+        quantity: quantity,
+        name: title,
+      }),
+    );
+  };
 
   return (
     <article className={clsx(styles.card, styles[imagePosition])}>
@@ -39,12 +58,15 @@ export const ProductCard = ({
         {price && (
           <p className={clsx(styles.text, "h6", styles.price)}>{price}</p>
         )}
-        <div className={price && styles.counterWrapper}>
-          {price && <Counter />}
+        <div className={price ? styles.counterWrapper : ""}>
+          {price && <Counter quantity={quantity} setQuantity={setQuantity} />}
           <Button
             text={price ? "add to cart" : "see product"}
             version={"primary"}
-            onClick={() => navigate(`/product/${slug}`)}
+            onClick={() => {
+              navigate(`/product/${slug}`);
+              if (price) handleAddToCart();
+            }}
           />
         </div>
       </div>

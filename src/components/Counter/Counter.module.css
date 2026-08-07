@@ -2,6 +2,7 @@
   color: var(--black);
   display: flex;
   gap: 20px;
+  min-width: 96px;
   width: 120px;
   height: 48px;
   background-color: var(--additionalShadeOfWhite);
