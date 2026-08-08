@@ -6,6 +6,7 @@ import { Earphones } from "./pages/Earphones";
 import { NotFound } from "./pages/NotFound";
 import { ProductDetails } from "./pages/ProductDetails";
 import { ScrollToTop } from "./components/ScrollToTop";
+import {Checkout} from "./pages/Checkout";
 
 export const App = () => {
   return (
@@ -17,6 +18,7 @@ export const App = () => {
         <Route path={"/speakers"} element={<Speakers />} />
         <Route path={"/earphones"} element={<Earphones />} />
         <Route path={"/product/:slug"} element={<ProductDetails />} />
+        <Route path={"/checkout"} element={<Checkout />} />
         <Route path={"*"} element={<NotFound />} />
       </Routes>
     </BrowserRouter>

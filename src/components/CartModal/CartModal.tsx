@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../store/store.ts";
 import { Counter } from "../Counter";
 import { removeAll } from "../../features/cart/cartSlice.ts";
+import {useNavigate} from "react-router-dom";
 
 interface Props {
   onClose: () => void;
@@ -26,6 +27,7 @@ const EmptyCart = () => (
 
 export const CartModal = ({ onClose }: Props) => {
   const products = useSelector((state: RootState) => state.cart);
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const finalPrice = products.reduce(
     (acc, product) => acc + product.price * product.quantity,
@@ -102,6 +104,7 @@ export const CartModal = ({ onClose }: Props) => {
                 className={styles.checkoutBtn}
                 text={"checkout"}
                 version={"primary"}
+                onClick={()=> (navigate("/checkout"))}
               />
             </div>
           </>
