@@ -16,9 +16,31 @@
   justify-content: space-between;
 }
 
+.checkout {
+  flex: 0 1 350px;
+  background-color: var(--white);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: var(--borderRadius);
+  box-sizing: border-box;
+  justify-content: space-between;
+}
+
+.checkoutQuantity {
+  text-transform: none;
+  opacity: 0.5;
+  font-weight: 600;
+}
+
 .text {
   margin: 0;
   padding: 0;
+}
+
+.textSpec {
+  color: var(--orange);
 }
 
 .productName {
@@ -63,10 +85,18 @@
   width: 100%;
 }
 
-.total {
+.priceBlock {
   display: flex;
   justify-content: space-between;
   margin: 0 0 24px;
+}
+
+.priceBlockSpec {
+  margin-bottom: 8px;
+}
+
+.priceBlockSpec2 {
+  margin-bottom: 32px;
 }
 
 .spec {
@@ -83,7 +113,6 @@
 
 .product {
   display: flex;
-  width: 313px;
   align-items: center;
   flex: 1;
 }

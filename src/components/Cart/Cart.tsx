@@ -16,44 +16,65 @@ const shortNames = {
   "ZX9 Speaker": "ZX9",
 };
 
+const shipping = 50;
+
+interface Props {
+  slug?: string;
+}
+
 const EmptyCart = () => (
   <h4 className={clsx(styles.text, "h3", styles.emptyText)}>Cart is empty</h4>
 );
 
-export const Cart = () => {
+export const Cart = ({ slug }: Props) => {
+  const isCheckout = slug === "/checkout";
   const products = useSelector((state: RootState) => state.cart);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const finalPrice = products.reduce(
+  const priceWithoutShipping = products.reduce(
     (acc, product) => acc + product.price * product.quantity,
     0,
   );
+
+  const tax = Math.round(priceWithoutShipping * 0.2);
+  const finalPrice = priceWithoutShipping + shipping;
+
+  const handleCheckout = () => {
+    return isCheckout ? navigate("/") : navigate("/checkout");
+  };
 
   return (
     <div
       onClick={(e) => {
         e.stopPropagation();
       }}
-      className={clsx(styles.modal, !products.length && styles.empty)}
+      className={clsx(
+        isCheckout ? styles.checkout : styles.modal,
+        !products.length && styles.empty,
+      )}
     >
       {products.length ? (
         <>
           <div>
-            <div className={styles.header}>
-              <div className={styles.amount}>
-                <h6 className={clsx(styles.text, "h6")}>Cart</h6>
-                <span className={clsx(styles.text, "h6")}>
-                  {`(${products.length})`}
-                </span>
+            {isCheckout ? (
+              <h6 className={clsx(styles.text, "h6")}>Summary</h6>
+            ) : (
+              <div className={styles.header}>
+                <div className={styles.amount}>
+                  <h6 className={clsx(styles.text, "h6")}>Cart</h6>
+                  <span className={clsx(styles.text, "h6")}>
+                    {`(${products.length})`}
+                  </span>
+                </div>
+                <Button
+                  className={clsx(styles.btn, "body")}
+                  text={"Remove all"}
+                  version={"additional"}
+                  withIcon={false}
+                  onClick={() => dispatch(removeAll())}
+                />
               </div>
-              <Button
-                className={clsx(styles.btn, "body")}
-                text={"Remove all"}
-                version={"additional"}
-                withIcon={false}
-                onClick={() => dispatch(removeAll())}
-              />
-            </div>
+            )}
             <ul className={styles.list}>
               {products.map((product) => (
                 <li className={styles.product} key={product.id}>
@@ -74,27 +95,70 @@ export const Cart = () => {
                       {product.price}
                     </span>
                   </div>
-                  <Counter
-                    id={product.id}
-                    inModal
-                    quantity={product.quantity}
-                  />
+                  {isCheckout ? (
+                    <span
+                      className={clsx(styles.checkoutQuantity, "body")}
+                    >{`x${product.quantity}`}</span>
+                  ) : (
+                    <Counter
+                      id={product.id}
+                      inModal
+                      quantity={product.quantity}
+                    />
+                  )}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <div className={styles.total}>
+            <div
+              className={clsx(
+                styles.priceBlock,
+                isCheckout && styles.priceBlockSpec,
+              )}
+            >
               <span className={clsx(styles.text, styles.spec, "body")}>
                 Total
               </span>
-              <span className={clsx(styles.text, "h6")}>{finalPrice}</span>
+              <span className={clsx(styles.text, "h6")}>
+                {priceWithoutShipping}
+              </span>
             </div>
+
+            {isCheckout && (
+              <>
+                <div className={clsx(styles.priceBlockSpec, styles.priceBlock)}>
+                  <span className={clsx(styles.text, styles.spec, "body")}>
+                    Shipping
+                  </span>
+                  <span className={clsx(styles.text, "h6")}>{shipping}</span>
+                </div>
+
+                <div className={clsx(styles.priceBlock)}>
+                  <span className={clsx(styles.text, styles.spec, "body")}>
+                    Vat (Included)
+                  </span>
+                  <span className={clsx(styles.text, "h6")}>{tax}</span>
+                </div>
+
+                <div
+                  className={clsx(styles.priceBlockSpec2, styles.priceBlock)}
+                >
+                  <span className={clsx(styles.text, styles.spec, "body")}>
+                    Grand Total
+                  </span>
+                  <span className={clsx(styles.text, "h6", styles.textSpec)}>
+                    {finalPrice}
+                  </span>
+                </div>
+              </>
+            )}
+
             <Button
               className={styles.checkoutBtn}
-              text={"checkout"}
+              text={isCheckout ? "continue & pay" : "checkout"}
               version={"primary"}
-              onClick={() => navigate("/checkout")}
+              onClick={() => handleCheckout()}
             />
           </div>
         </>

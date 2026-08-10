@@ -6,6 +6,7 @@ import { Button } from "../../components/Button";
 import { useNavigate } from "react-router-dom";
 import { BaseInput } from "./components/TextInput";
 import { useState } from "react";
+import { Cart } from "../../components/Cart";
 
 export const Checkout = () => {
   const navigate = useNavigate();
@@ -26,37 +27,35 @@ export const Checkout = () => {
             version={"additional"}
             onClick={() => navigate(-1)}
           ></Button>
-          <div>
+          <div className={styles.mainContentContainer}>
             <form action="" className={clsx(styles.form)}>
               <h2 className={clsx("h3", styles.title)}>Checkout</h2>
               <div className={styles.block}>
                 <h3 className={clsx("subtitle", styles.blockName)}>
                   Billing Details
                 </h3>
-                <div>
-                  <div className={styles.billingInfo}>
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"Name"}
-                      placeholder={"Enter your name"}
-                      type={"text"}
-                    />
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"Email Address"}
-                      placeholder={"alexei@mail.com"}
-                      type={"email"}
-                    />
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"Phone Number"}
-                      placeholder={"+1 202-555-0136"}
-                      type={"tel"}
-                    />
-                  </div>
+                <div className={styles.billingInfo}>
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"Name"}
+                    placeholder={"Enter your name"}
+                    type={"text"}
+                  />
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"Email Address"}
+                    placeholder={"alexei@mail.com"}
+                    type={"email"}
+                  />
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"Phone Number"}
+                    placeholder={"+1 202-555-0136"}
+                    type={"tel"}
+                  />
                 </div>
               </div>
 
@@ -64,37 +63,36 @@ export const Checkout = () => {
                 <h3 className={clsx("subtitle", styles.blockName)}>
                   Shipping info
                 </h3>
-                <div>
-                  <div className={styles.billingInfo}>
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"Address"}
-                      placeholder={"1137 Williams Avenue"}
-                      type={"text"}
-                    />
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"ZIP Code"}
-                      placeholder={"10001"}
-                      type={"number"}
-                    />
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"City"}
-                      placeholder={"New York"}
-                      type={"text"}
-                    />
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"Country"}
-                      placeholder={"United States"}
-                      type={"text"}
-                    />
-                  </div>
+
+                <div className={styles.shippingInfo}>
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"Address"}
+                    placeholder={"1137 Williams Avenue"}
+                    type={"text"}
+                  />
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"ZIP Code"}
+                    placeholder={"10001"}
+                    type={"number"}
+                  />
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"City"}
+                    placeholder={"New York"}
+                    type={"text"}
+                  />
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"Country"}
+                    placeholder={"United States"}
+                    type={"text"}
+                  />
                 </div>
               </div>
 
@@ -102,28 +100,26 @@ export const Checkout = () => {
                 <h3 className={clsx("subtitle", styles.blockName)}>
                   Payment details
                 </h3>
-                <div>
-                  <div className={styles.billingInfo}>
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"e-Money Number"}
-                      placeholder={"238521993"}
-                      type={"number"}
-                    />
-                    <BaseInput
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      label={"e-Money PIN"}
-                      placeholder={"6891"}
-                      type={"number"}
-                    />
-                  </div>
+
+                <div className={styles.billingInfo}>
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"e-Money Number"}
+                    placeholder={"238521993"}
+                    type={"number"}
+                  />
+                  <BaseInput
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    label={"e-Money PIN"}
+                    placeholder={"6891"}
+                    type={"number"}
+                  />
                 </div>
               </div>
             </form>
-
-            {/*<Cart onClose={() => {}} />*/}
+            <Cart slug={"/checkout"} />
           </div>
         </div>
       </main>
