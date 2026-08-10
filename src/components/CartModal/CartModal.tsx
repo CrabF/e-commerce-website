@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../store/store.ts";
 import { Counter } from "../Counter";
 import { removeAll } from "../../features/cart/cartSlice.ts";
-import {useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
   onClose: () => void;
@@ -104,7 +104,7 @@ export const CartModal = ({ onClose }: Props) => {
                 className={styles.checkoutBtn}
                 text={"checkout"}
                 version={"primary"}
-                onClick={()=> (navigate("/checkout"))}
+                onClick={() => navigate("/checkout")}
               />
             </div>
           </>

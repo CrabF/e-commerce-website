@@ -6,7 +6,7 @@ import { Earphones } from "./pages/Earphones";
 import { NotFound } from "./pages/NotFound";
 import { ProductDetails } from "./pages/ProductDetails";
 import { ScrollToTop } from "./components/ScrollToTop";
-import {Checkout} from "./pages/Checkout";
+import { Checkout } from "./pages/Checkout";
 
 export const App = () => {
   return (

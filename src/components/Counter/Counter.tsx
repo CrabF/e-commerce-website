@@ -16,7 +16,6 @@ export const Counter = ({
   id,
   inModal = false,
 }: Props) => {
-
   const [localQuantity, setLocalQuantity] = useState(quantity);
   return (
     <div className={clsx(styles.counter, "subtitle")}>

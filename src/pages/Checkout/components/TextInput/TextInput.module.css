@@ -1,0 +1,25 @@
+.input {
+  padding: 18px 24px;
+  border-radius: var(--borderRadius);
+  border: 1px solid var(--lightGrey);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--orange);
+  outline: 1px solid var(--orange);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: flex-start;
+  flex: 1 1 309px;
+}
+
+.label {
+  text-transform: none;
+  font-weight: 600;
+  font-size: 12px;
+}
