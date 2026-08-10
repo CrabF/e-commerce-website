@@ -1,1 +1,0 @@
-export { ButtonInModal } from "./ButtonInModal";

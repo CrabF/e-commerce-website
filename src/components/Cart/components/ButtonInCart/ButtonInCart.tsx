@@ -1,4 +1,4 @@
-import styles from "./ButtonInModal.module.css";
+import styles from "./ButtonInCart.module.css";
 import { useDispatch } from "react-redux";
 import { addQuantity, remove } from "../../../../features/cart/cartSlice";
 
@@ -9,7 +9,7 @@ interface ButtonInModalProps {
   id: number;
 }
 
-export const ButtonInModal = ({
+export const ButtonInCart = ({
   type,
   quantity,
   setQuantity,

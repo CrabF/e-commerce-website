@@ -1,6 +1,6 @@
 import styles from "./Counter.module.css";
 import clsx from "clsx";
-import { ButtonInModal } from "../CartModal/components/ButtonInModal";
+import { ButtonInCart } from "../Cart/components/ButtonInCart";
 import { useState } from "react";
 
 interface Props {
@@ -20,7 +20,7 @@ export const Counter = ({
   return (
     <div className={clsx(styles.counter, "subtitle")}>
       {inModal ? (
-        <ButtonInModal
+        <ButtonInCart
           id={id}
           setQuantity={setLocalQuantity}
           quantity={localQuantity}
@@ -37,7 +37,7 @@ export const Counter = ({
       )}
       <p>{inModal ? localQuantity : quantity}</p>
       {inModal ? (
-        <ButtonInModal
+        <ButtonInCart
           id={id}
           setQuantity={setLocalQuantity}
           quantity={localQuantity}

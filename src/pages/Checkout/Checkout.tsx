@@ -123,7 +123,7 @@ export const Checkout = () => {
               </div>
             </form>
 
-            {/*<CartModal onClose={() => {}} />*/}
+            {/*<Cart onClose={() => {}} />*/}
           </div>
         </div>
       </main>

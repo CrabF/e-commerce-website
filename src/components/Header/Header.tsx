@@ -2,8 +2,9 @@ import styles from "./Header.module.css";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import { useState } from "react";
-import { CartModal } from "../CartModal";
+import { Cart } from "../Cart";
 import IconCart from "../../../src/assets/shared/desktop/icon-cart.svg?react";
+import { Modal } from "../Modal";
 
 interface Props {
   withCart?: boolean;
@@ -50,7 +51,10 @@ export const Header = ({ withCart = true }: Props) => {
           onClick={() => setIsCartOpen(!isCartOpen)}
         />
       )}
-      {isCartOpen && <CartModal onClose={() => setIsCartOpen(false)} />}
+      {isCartOpen && (
+        <Modal onClose={() => setIsCartOpen(false)} children={<Cart />} />
+      )}
+      {/*{isCartOpen && <Cart onClose={() => setIsCartOpen(false)} />}*/}
     </section>
   );
 };
