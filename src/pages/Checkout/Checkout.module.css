@@ -1,0 +1,106 @@
+.header {
+  width: 100%;
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.headerContent {
+  max-width: 1100px;
+  min-height: 97px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 32px 0 0;
+}
+
+.main {
+  width: 100%;
+  background-color: var(--additionalShadeOfWhite);
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  max-width: 1100px;
+  padding: 79px 0 200px 0;
+  gap: 160px;
+  margin: 0 auto;
+}
+
+.mainContentContainer {
+  display: flex;
+  gap: 30px;
+}
+
+.btn {
+  text-transform: capitalize;
+  margin-bottom: -104px;
+}
+
+.billingInfo {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 24px;
+}
+
+.shippingInfo {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 24px;
+}
+
+.shippingInfo div:first-of-type {
+  min-width: 100%;
+}
+
+.shippingInfo div:last-of-type {
+  flex-grow: 0;
+}
+
+.title {
+  margin: 0 0 41px;
+}
+
+.blockName {
+  color: var(--orange);
+  margin: 0 0 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 730px;
+  padding: 54px 48px 48px;
+  background-color: var(--white);
+  border-radius: var(--borderRadius);
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+.block {
+  margin-bottom: 53px;
+}
+
+.label {
+  text-transform: none;
+  font-weight: 600;
+  font-size: 12px;
+  flex: 1 1 0;
+}
+
+.paymentMethod {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.radioBtns {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 16px;
+}

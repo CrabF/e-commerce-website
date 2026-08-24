@@ -38,6 +38,15 @@
   padding: 0;
 }
 
+.price {
+  margin-bottom: 47px;
+}
+
+.counterWrapper {
+  display: flex;
+  gap: 16px;
+}
+
 .description {
   opacity: 0.5;
   text-transform: none;

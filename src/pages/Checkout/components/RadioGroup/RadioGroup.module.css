@@ -1,0 +1,46 @@
+.label {
+  display: flex;
+  padding: 18px 24px;
+  cursor: pointer;
+  border-radius: var(--borderRadius);
+  border: 1px solid var(--lightGrey);
+  outline: none;
+  gap: 16px;
+}
+
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+input:checked + .radio::after {
+  background-color: var(--orange);
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.label:has(input:checked) {
+  border: 1px solid var(--orange);
+}
+
+.radio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 1px solid var(--lightGrey);
+}
+
+.text {
+  font-weight: bold;
+}

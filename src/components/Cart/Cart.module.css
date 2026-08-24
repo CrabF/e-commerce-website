@@ -1,0 +1,139 @@
+.modal {
+  position: absolute;
+  top: 35%;
+  right: 0;
+  transform: translate(-50%, -50%);
+  z-index: 11;
+  min-height: 488px;
+  width: 377px;
+  height: auto;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: var(--borderRadius);
+  box-sizing: border-box;
+  justify-content: space-between;
+}
+
+.checkout {
+  flex: 0 1 350px;
+  background-color: var(--white);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: var(--borderRadius);
+  box-sizing: border-box;
+  justify-content: space-between;
+}
+
+.checkoutQuantity {
+  text-transform: none;
+  opacity: 0.5;
+  font-weight: 600;
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+.textSpec {
+  color: var(--orange);
+}
+
+.productName {
+  font-weight: 600;
+}
+
+.textBox {
+  display: flex;
+  width: fit-content;
+  flex-direction: column;
+  margin-right: auto;
+}
+
+.price {
+  line-height: 25px;
+  letter-spacing: 0;
+  opacity: 0.5;
+  font-weight: 600;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  text-transform: none;
+  text-decoration: underline;
+}
+
+.btn:hover {
+  color: var(--orange);
+}
+
+.checkoutBtn {
+  width: 100%;
+}
+
+.priceBlock {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 24px;
+}
+
+.priceBlockSpec {
+  margin-bottom: 8px;
+}
+
+.priceBlockSpec2 {
+  margin-bottom: 32px;
+}
+
+.spec {
+  opacity: 0.5;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 32px 0 32px;
+  padding: 0;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--borderRadius);
+  object-fit: contain;
+  object-position: center;
+  margin-right: 16px;
+}
+
+.empty {
+  height: 488px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyText {
+  color: var(--orange);
+  text-transform: none;
+}

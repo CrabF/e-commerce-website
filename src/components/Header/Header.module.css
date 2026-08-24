@@ -9,6 +9,10 @@
   text-decoration: none;
 }
 
+.link:hover {
+  color: var(--orange);
+}
+
 .logo {
   cursor: pointer;
 }
@@ -21,4 +25,12 @@
   color: var(--white);
   gap: 34px;
   text-transform: uppercase;
+}
+
+.cart {
+  cursor: pointer;
+}
+
+.cart:hover {
+  stroke: var(--orange);
 }

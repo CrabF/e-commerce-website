@@ -1,12 +1,17 @@
 import styles from "./Header.module.css";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import clsx from "clsx";
+import { useState } from "react";
+import { Cart } from "../Cart";
+import IconCart from "../../../src/assets/shared/desktop/icon-cart.svg?react";
+import { Modal } from "../Modal";
 
 interface Props {
   withCart?: boolean;
 }
 
 export const Header = ({ withCart = true }: Props) => {
+  const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <section className={styles.headerSection}>
       <Link className={styles.link} to={"/"}>
@@ -41,11 +46,15 @@ export const Header = ({ withCart = true }: Props) => {
         </ul>
       </nav>
       {withCart && (
-        <img
-          src="../../../src/assets/shared/desktop/icon-cart.svg"
-          alt="cart"
-        ></img>
+        <IconCart
+          className={styles.cart}
+          onClick={() => setIsCartOpen(!isCartOpen)}
+        />
       )}
+      {isCartOpen && (
+        <Modal onClose={() => setIsCartOpen(false)} children={<Cart />} />
+      )}
+      {/*{isCartOpen && <Cart onClose={() => setIsCartOpen(false)} />}*/}
     </section>
   );
 };

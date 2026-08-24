@@ -36,3 +36,12 @@
   margin: 160px auto 200px;
   gap: 160px;
 }
+
+.productList {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 160px;
+}

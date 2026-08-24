@@ -19,6 +19,12 @@
   justify-content: flex-end;
   padding-bottom: 30px;
   background-color: var(--white);
+  cursor: pointer;
+}
+
+.product:hover button span {
+  color: var(--orange);
+  opacity: 100%;
 }
 
 .product:before {
