@@ -7,9 +7,27 @@ import { useNavigate } from "react-router-dom";
 import { BaseInput } from "./components/TextInput";
 import { useState } from "react";
 import { Cart } from "../../components/Cart";
+import { useForm } from "react-hook-form";
+import { RadioGroup } from "./components/RadioGroup";
+
+interface Inputs {
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  zipCode: string;
+  city: string;
+  country: string;
+  eMoneyNumber: string;
+  eMoneyPin: string;
+}
+
+export type PaymentMethod = "e-Money" | "Cash on Delivery";
 
 export const Checkout = () => {
   const navigate = useNavigate();
+  const { register } = useForm<Inputs>();
+  const [radioCheck, setRadioCheck] = useState<PaymentMethod>("e-Money");
   const [name, setName] = useState("");
   return (
     <>
@@ -36,6 +54,7 @@ export const Checkout = () => {
                 </h3>
                 <div className={styles.billingInfo}>
                   <BaseInput
+                    {...register("name")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     label={"Name"}
@@ -100,7 +119,25 @@ export const Checkout = () => {
                 <h3 className={clsx("subtitle", styles.blockName)}>
                   Payment details
                 </h3>
-
+                <div className={styles.paymentMethod}>
+                  <span className={clsx(styles.label, "body")}>
+                    Payment Method
+                  </span>
+                  <div className={styles.radioBtns}>
+                    <RadioGroup
+                      name="paymentMethod"
+                      value={"e-Money"}
+                      checked={radioCheck === "e-Money"}
+                      onChange={() => setRadioCheck("e-Money")}
+                    />
+                    <RadioGroup
+                      name="paymentMethod"
+                      value={"Cash on Delivery"}
+                      checked={radioCheck === "Cash on Delivery"}
+                      onChange={() => setRadioCheck("Cash on Delivery")}
+                    />
+                  </div>
+                </div>
                 <div className={styles.billingInfo}>
                   <BaseInput
                     value={name}

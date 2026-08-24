@@ -85,3 +85,22 @@
 .block {
   margin-bottom: 53px;
 }
+
+.label {
+  text-transform: none;
+  font-weight: 600;
+  font-size: 12px;
+  flex: 1 1 0;
+}
+
+.paymentMethod {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.radioBtns {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 16px;
+}
