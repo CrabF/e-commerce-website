@@ -23,3 +23,8 @@
   font-weight: 600;
   font-size: 12px;
 }
+
+.error {
+  color: var(--error);
+  font-size: 12px;
+}

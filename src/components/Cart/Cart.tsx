@@ -6,6 +6,7 @@ import type { RootState } from "../../store/store.ts";
 import { Counter } from "../Counter";
 import { removeAll } from "../../features/cart/cartSlice.ts";
 import { useNavigate } from "react-router-dom";
+import * as React from "react";
 
 const shortNames = {
   "YX1 Wireless Earphones": "YX1",
@@ -20,13 +21,14 @@ const shipping = 50;
 
 interface Props {
   slug?: string;
+  onSubmit?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 const EmptyCart = () => (
   <h4 className={clsx(styles.text, "h3", styles.emptyText)}>Cart is empty</h4>
 );
 
-export const Cart = ({ slug }: Props) => {
+export const Cart = ({ slug, onSubmit }: Props) => {
   const isCheckout = slug === "/checkout";
   const products = useSelector((state: RootState) => state.cart);
   const navigate = useNavigate();
@@ -39,8 +41,12 @@ export const Cart = ({ slug }: Props) => {
   const tax = Math.round(priceWithoutShipping * 0.2);
   const finalPrice = priceWithoutShipping + shipping;
 
-  const handleCheckout = () => {
-    return isCheckout ? navigate("/") : navigate("/checkout");
+  const handleCheckout = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (onSubmit) {
+      return onSubmit(e);
+    }
+    // navigate("/")
+    return isCheckout ? "" : navigate("/checkout");
   };
 
   return (
@@ -124,7 +130,6 @@ export const Cart = ({ slug }: Props) => {
                 {priceWithoutShipping}
               </span>
             </div>
-
             {isCheckout && (
               <>
                 <div className={clsx(styles.priceBlockSpec, styles.priceBlock)}>
@@ -140,7 +145,6 @@ export const Cart = ({ slug }: Props) => {
                   </span>
                   <span className={clsx(styles.text, "h6")}>{tax}</span>
                 </div>
-
                 <div
                   className={clsx(styles.priceBlockSpec2, styles.priceBlock)}
                 >
@@ -153,12 +157,11 @@ export const Cart = ({ slug }: Props) => {
                 </div>
               </>
             )}
-
             <Button
               className={styles.checkoutBtn}
               text={isCheckout ? "continue & pay" : "checkout"}
               version={"primary"}
-              onClick={() => handleCheckout()}
+              onClick={(e) => handleCheckout(e)}
             />
           </div>
         </>
