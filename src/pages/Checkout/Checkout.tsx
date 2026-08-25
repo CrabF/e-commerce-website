@@ -10,6 +10,9 @@ import { Controller, useForm } from "react-hook-form";
 import { RadioGroup } from "./components/RadioGroup";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
+import { SuccessDisplay } from "./components/SuccessDisplay";
+import { useState } from "react";
+import { Modal } from "../../components/Modal";
 
 const schema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters" }),
@@ -47,8 +50,10 @@ export const Checkout = () => {
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = (data: CheckoutInputs) => {
-    console.log(data);
+  const [openModal, setOpenModal] = useState(false);
+
+  const onSubmit = () => {
+    setOpenModal(true);
   };
 
   return (
@@ -190,6 +195,12 @@ export const Checkout = () => {
       <footer>
         <Footer />
       </footer>
+      {openModal && (
+        <Modal
+          onClose={() => setOpenModal(false)}
+          children={<SuccessDisplay onClose={() => setOpenModal(false)} />}
+        ></Modal>
+      )}
     </>
   );
 };

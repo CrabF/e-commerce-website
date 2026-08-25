@@ -54,7 +54,6 @@ export const Header = ({ withCart = true }: Props) => {
       {isCartOpen && (
         <Modal onClose={() => setIsCartOpen(false)} children={<Cart />} />
       )}
-      {/*{isCartOpen && <Cart onClose={() => setIsCartOpen(false)} />}*/}
     </section>
   );
 };

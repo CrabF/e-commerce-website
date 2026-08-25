@@ -1,0 +1,113 @@
+.container {
+  background-color: var(--white);
+  max-width: 541px;
+  border-radius: var(--borderRadius);
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  z-index: 11;
+  height: auto;
+  padding: 48px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.image {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  object-position: center;
+  margin-bottom: 32px;
+}
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+.note {
+  opacity: 0.5;
+  text-transform: none;
+  font-weight: 600;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 24px;
+}
+
+.notice {
+  text-transform: none;
+  opacity: 0.5;
+  margin-bottom: 33px;
+}
+
+.btn {
+  width: 100%;
+}
+
+.blockInfo {
+  display: flex;
+  margin-bottom: 46px;
+}
+
+.blockInfoRight {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 32px 41px;
+  border-top-right-radius: var(--borderRadius);
+  border-bottom-right-radius: var(--borderRadius);
+  min-width: 198px;
+}
+
+.blockInfoLeft {
+  background-color: var(--additionalShadeOfWhite);
+  border-top-left-radius: var(--borderRadius);
+  border-bottom-left-radius: var(--borderRadius);
+  padding: 24px;
+  flex: 1;
+}
+
+.total {
+  display: block;
+  margin-bottom: 8px;
+  opacity: 50%;
+}
+
+.totalSum {
+  display: block;
+}
+
+.cardImage {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  object-position: center;
+  margin-right: 16px;
+}
+
+.cardInfo {
+  display: flex;
+}
+
+.cardName {
+  display: block;
+  margin-right: 42px;
+  font-weight: 600;
+}
+
+.price {
+  opacity: 0.5;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.quantity {
+  opacity: 0.5;
+  letter-spacing: 0;
+  font-weight: 600;
+}
